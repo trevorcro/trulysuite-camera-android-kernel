@@ -1,0 +1,3 @@
+# Made at each Play bundle build from the Flutter build's own assets
+# (packages/truly_play_asset_pack/flutter_asset_pack.gradle.kts).
+/src/

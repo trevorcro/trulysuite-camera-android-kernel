@@ -1,0 +1,115 @@
+name: truly_suite_camera
+description: "Truly Suite Camera: the Truly Camera as an app of its own."
+publish_to: 'none'
+
+version: 0.1.0+1
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+dependencies:
+  flutter:
+    sdk: flutter
+  # Everything the Camera is (the user asked, 2026-10-21): the one library
+  # All In One's Camera place is to use too, and the shared look.
+  truly_camera:
+    path: ../packages/truly_camera
+  # The Trash, through truly_camera_roll (the user asked, 2026-11-18).
+  truly_trash:
+    path: ../packages/truly_trash
+  # The home page: Capture, then Search / Browse Media over what the
+  # Camera took, the browsing shared with Truly Suite Photos (truly_photos'
+  # MediaBrowsing; the user asked, 2026-11-18). Brings photo search's and
+  # the sensitive check's models (114 MB) and TensorFlow Lite's implied
+  # READ_PHONE_STATE, removed in the manifest; no READ_MEDIA_*.
+  truly_camera_home:
+    path: ../packages/truly_camera_home
+  # No Screen Capture since 2026-11-14 (the user asked): it is Truly Suite
+  # Screen Capture's (truly_screen_record).
+  truly_ui:
+    path: ../packages/truly_ui
+  # The Permissions card in settings: what the app uses, allowed or not,
+  # and Android's page for each (the user asked, 2026-10-27).
+  truly_permissions:
+    path: ../packages/truly_permissions
+  # Transcribe and a video's captions (the user asked, 2026-10-21).
+  truly_transcriber:
+    path: ../packages/truly_transcriber
+  # Every transcription 30 seconds at a time, kept as it goes (2026-10-29).
+  truly_chunked_transcriber:
+    path: ../packages/truly_chunked_transcriber
+  # Its live transcriber (MicRecording.liveTap) for Take Video with
+  # Captioned Audio (2026-11-24); truly_camera brings it already.
+  truly_sound_recorder:
+    path: ../packages/truly_sound_recorder
+  truly_media:
+    path: ../packages/truly_media
+  # No truly_media_library since 2026-11-01 (the user asked: browsing the
+  # phone's photos is Truly Suite Photos'): the Camera reads no gallery.
+  # The FFmpeg work, connected in main (the user asked, 2026-10-21).
+  truly_ffmpeg:
+    path: ../packages/truly_ffmpeg
+  # The bar every Truly app shows until dismissed, such as a text a
+  # Truly app sent by itself (the user asked, 2026-10-22).
+  truly_notices:
+    path: ../packages/truly_notices
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+  # The launcher icons (branding/truly-suite-icons/make_icons.js draws them).
+  flutter_launcher_icons: ^0.14.4
+  # The store screens' view and folders, phone or tablet (tool/).
+  truly_store_screens:
+    path: ../packages/truly_store_screens
+
+# The Truly Suite icon (the user approved it, 2026-10-22): a camera on its own
+# colour, the Truly yin-yang ring, the Truly t at the bottom left. Drawn by
+# branding/truly-suite-icons/make_icons.js into assets/icon; then run
+# `dart run flutter_launcher_icons`.
+flutter_launcher_icons:
+  image_path: "assets/icon/app_icon.png"
+  android: true
+  # Whatever shape the launcher cuts: the app's colour under the ring,
+  # the symbol and the t.
+  adaptive_icon_background: "assets/icon/app_icon_background.png"
+  adaptive_icon_foreground: "assets/icon/app_icon_foreground.png"
+  # The art already sized to the part a launcher shows (make_icons.js):
+  # no second 16% margin round it (the circle reached only 2/3, 2026-11-01).
+  adaptive_icon_foreground_inset: 0
+  min_sdk_android: 24
+  # The web app (the user asked, 2026-11-01): its favicon and icons.
+  web:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    background_color: "#FFFFFF"
+    theme_color: "#F53CEC"
+  ios: true
+  image_path_ios: "assets/icon/app_icon_ios.png"
+  # The App Store rejects icons with transparency.
+  remove_alpha_ios: true
+  # The Windows exe too (windows/runner/resources/app_icon.ico; it kept
+  # the old icon until this was added, 2026-11-02).
+  windows:
+    generate: true
+    image_path: "assets/icon/app_icon.png"
+    icon_size: 256
+
+# The Play bundle's big assets (the user chose it, 2026-12-16: "Keep Camera
+# offline: Play asset packs", over adding INTERNET): the Whisper model
+# (truly_transcriber), photo search's and the sensitive check's models and
+# the place names (truly_photos), ~316 MB, made the base module ~320 MB,
+# over Play's 200 MB per-device limit. They stay Flutter assets of their
+# packages, as in every other app; only the Camera's Play bundle moves them
+# out of its base into an INSTALL-TIME Play asset pack (android/big_assets),
+# which Play installs with the app: nothing is downloaded, still no
+# INTERNET. rootBundle reads them from the pack unchanged. The APK
+# (trulysuite.com) still carries them in its base. Which files:
+# android/app/build.gradle.kts; how: packages/truly_play_asset_pack.
+flutter:
+  uses-material-design: true
+  assets:
+    # The app's icon, the Camera page's Capture button (2026-11-18).
+    - assets/icon/app_icon.png

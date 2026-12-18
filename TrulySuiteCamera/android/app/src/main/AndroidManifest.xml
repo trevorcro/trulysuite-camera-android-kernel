@@ -1,0 +1,98 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- No INTERNET and no reading of the phone's photos (the user asked,
+         2026-11-01: Truly Suite Photos split off): the sensitive-photo
+         check (tflite, whose READ_PHONE_STATE this removed), photo search,
+         the Places filter's ACCESS_MEDIA_LOCATION and truly_media_library's
+         READ_MEDIA_* went with the browsing to Truly Suite Photos. The
+         Camera keeps what it takes in its own folder and saves to the phone
+         through MediaStore, which needs no permission.
+         2026-11-18 (the user asked: Photos and Camera should both use the
+         same media browsing package): the Search / Browse Media card is
+         back on the Camera's page through truly_camera_home and
+         truly_photos, over what the Camera took only, so tflite_flutter's
+         GPU library (targetSdk < 4) is here again and the manifest merger
+         IMPLIES READ_PHONE_STATE for it: removed, the Camera uses no
+         telephony. Still no READ_MEDIA_* or ACCESS_MEDIA_LOCATION
+         (truly_media_library is not in this app) and no INTERNET. -->
+    <uses-permission android:name="android.permission.READ_PHONE_STATE" tools:node="remove" />
+    <!-- No permissions shared with the other Truly apps (the user asked,
+         2026-10-29: "NO SHARED PERMISSIONS", as the Hub): signed with the
+         release key, an app declaring the same permission as one signed
+         otherwise could not be installed beside it. So the Camera declares and
+         holds none of the four: no notices bar from other apps, no shared
+         sign-in, Frequently Contacted or Camera settings, no call events, no
+         asking the SMS app to send. Its own providers keep their names but
+         answer no other app. -->
+    <permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.TRULY_NOTICES" tools:node="remove" />
+    <permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <uses-permission android:name="org.unifiedhub.permission.SHARED_SIGN_IN" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.CALL_EVENTS" tools:node="remove" />
+    <permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <uses-permission android:name="com.trulysuite.permission.SEND_AUTO_REPLY" tools:node="remove" />
+    <!-- The Play audit (the user asked, 2026-11-13): not used by the Camera,
+         so not asked for. ACCESS_NOTIFICATION_POLICY came with truly_camera
+         for "Do Not Disturb while recording?", which the Camera no longer
+         asks since 2026-11-13 (TrulyCamera.askAboutDoNotDisturb = false in
+         main: every turnOn goes through that question, so Do Not Disturb is
+         never changed; Photo Burst's ringer check needs no permission).
+         INTERNET and ACCESS_NETWORK_STATE came with Google's data transport
+         library (ML Kit's usage reports, for the face filters, whose model
+         is inside the app) and Media3, the video player (for streaming): the
+         Camera has no internet (the transcriber's model is carried inside
+         the app, TrulyTranscriber never downloads), as the Phone. -->
+    <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY" tools:node="remove" />
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <application
+        android:label="Truly Suite Camera"
+        android:name="${applicationName}"
+        android:icon="@mipmap/ic_launcher">
+        <activity android:screenOrientation="portrait"
+            android:name=".MainActivity"
+            android:exported="true"
+            android:launchMode="singleTask"
+            android:taskAffinity=""
+            android:theme="@style/LaunchTheme"
+            android:configChanges="orientation|keyboardHidden|keyboard|screenSize|smallestScreenSize|locale|layoutDirection|fontScale|screenLayout|density|uiMode"
+            android:hardwareAccelerated="true"
+            android:windowSoftInputMode="adjustResize">
+            <!-- Specifies an Android theme to apply to this Activity as soon as
+                 the Android process has started. This theme is visible to the user
+                 while the Flutter UI initializes. After that, this theme continues
+                 to determine the Window background behind the Flutter UI. -->
+            <meta-data
+              android:name="io.flutter.embedding.android.NormalTheme"
+              android:resource="@style/NormalTheme"
+              />
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN"/>
+                <category android:name="android.intent.category.LAUNCHER"/>
+            </intent-filter>
+        </activity>
+        <!-- Don't delete the meta-data below.
+             This is used by the Flutter tool to generate GeneratedPluginRegistrant.java -->
+        <meta-data
+            android:name="flutterEmbedding"
+            android:value="2" />
+        <!-- The shared providers answer no other app (2026-10-29): the
+             permissions that guarded them are removed above, so exported
+             any app could declare one itself and read them. This app still
+             uses them itself. -->
+        <provider android:name="org.unifiedhub.truly_camera.SharedCameraSettingsProvider" android:exported="false" tools:replace="android:exported" />
+        <provider android:name="org.unifiedhub.truly_notices.TrulyNoticesProvider" android:exported="false" tools:replace="android:exported" />
+    </application>
+    <!-- Required to query activities that can process text, see:
+         https://developer.android.com/training/package-visibility and
+         https://developer.android.com/reference/android/content/Intent#ACTION_PROCESS_TEXT.
+
+         In particular, this is used by the Flutter engine in io.flutter.plugin.text.ProcessTextPlugin. -->
+    <queries>
+        <intent>
+            <action android:name="android.intent.action.PROCESS_TEXT"/>
+            <data android:mimeType="text/plain"/>
+        </intent>
+    </queries>
+</manifest>

@@ -1,0 +1,47 @@
+name: truly_camera_home
+description: "Truly Suite Camera's home page: the Capture card, then Search / Browse Media and what the Camera took, browsed with truly_photos' MediaBrowsing (the user asked, 2026-11-18: Photos and Camera should both use the same media browsing package)."
+publish_to: 'none'
+version: 0.1.0
+
+environment:
+  sdk: ">=3.4.0 <4.0.0"
+  flutter: ">=3.22.0"
+
+# Its own package (2026-11-18) rather than in truly_camera: truly_photos
+# carries photo search's and the sensitive check's models (114 MB) and
+# TensorFlow Lite / ONNX Runtime, which Truly One, truly_chat_advanced and
+# the others that take photos with truly_camera must not get. Only Truly
+# Suite Camera depends on this.
+dependencies:
+  flutter:
+    sdk: flutter
+  # The capture screens, Camera settings, the web camera home.
+  truly_camera:
+    path: ../truly_camera
+  # The Search / Browse Media card and its list, shared with Truly Suite
+  # Photos. No phone library here (phoneLibrary false): no READ_MEDIA_*.
+  truly_photos:
+    path: ../truly_photos
+  # TakenItems, the roll, Camera settings, the fold card and big buttons.
+  truly_camera_roll:
+    path: ../truly_camera_roll
+  truly_ui:
+    path: ../truly_ui
+  truly_media:
+    path: ../truly_media
+  truly_ffmpeg:
+    path: ../truly_ffmpeg
+  truly_photo_editor:
+    path: ../truly_photo_editor
+  # The simple video editor, for Edit on a recent video in the camera
+  # (the user asked, 2026-11-25).
+  truly_video_editor_minimal:
+    path: ../truly_video_editor_minimal
+  # Photo Sphere VR (2026-12-16): which kind to take, whether the phone
+  # can, and the viewer the result opens in.
+  truly_panorama:
+    path: ../truly_panorama
+  share_plus: 13.3.1
+
+dev_dependencies:
+  flutter_lints: ^4.0.0

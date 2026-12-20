@@ -7,7 +7,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Truly Suite Camera</string>
+	<string>Camera Magic by Truly Suite</string>
 	<key>NSCameraUsageDescription</key>
 	<string>The camera takes your photos and videos.</string>
 	<key>NSMicrophoneUsageDescription</key>

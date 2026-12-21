@@ -438,6 +438,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.15.1"
+  google_mlkit_text_recognition:
+    dependency: transitive
+    description:
+      name: google_mlkit_text_recognition
+      sha256: e13685af5093c8be009a3555909b72a80e10cfe8f97752bcbdf99fa0ccbda810
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.17.1"
   hooks:
     dependency: transitive
     description:
@@ -1170,6 +1178,13 @@ packages:
     dependency: transitive
     description:
       path: "../truly_sound_recorder"
+      relative: true
+    source: path
+    version: "0.1.0"
+  truly_text_reader:
+    dependency: transitive
+    description:
+      path: "../truly_text_reader"
       relative: true
     source: path
     version: "0.1.0"

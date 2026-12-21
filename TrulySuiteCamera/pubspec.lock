@@ -127,6 +127,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.4.1"
+  charcode:
+    dependency: transitive
+    description:
+      name: charcode
+      sha256: fb0f1107cac15a5ea6ef0a6ef71a807b9e4267c713bb93e00e92d737cc8dbd8a
+      url: "https://pub.dev"
+    source: hosted
+    version: "1.4.0"
   checked_yaml:
     dependency: transitive
     description:
@@ -475,6 +483,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "0.15.1"
+  google_mlkit_text_recognition:
+    dependency: transitive
+    description:
+      name: google_mlkit_text_recognition
+      sha256: e13685af5093c8be009a3555909b72a80e10cfe8f97752bcbdf99fa0ccbda810
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.17.1"
   hooks:
     dependency: transitive
     description:
@@ -1222,6 +1238,20 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  truly_folder_access:
+    dependency: transitive
+    description:
+      path: "../packages/truly_folder_access"
+      relative: true
+    source: path
+    version: "0.1.0"
+  truly_kept_files:
+    dependency: transitive
+    description:
+      path: "../packages/truly_kept_files"
+      relative: true
+    source: path
+    version: "0.1.0"
   truly_media:
     dependency: "direct main"
     description:
@@ -1264,6 +1294,13 @@ packages:
       relative: true
     source: path
     version: "0.1.0"
+  truly_qr:
+    dependency: transitive
+    description:
+      path: "../packages/truly_qr"
+      relative: true
+    source: path
+    version: "0.1.0"
   truly_sound_recorder:
     dependency: "direct main"
     description:
@@ -1275,6 +1312,13 @@ packages:
     dependency: "direct dev"
     description:
       path: "../packages/truly_store_screens"
+      relative: true
+    source: path
+    version: "0.1.0"
+  truly_text_reader:
+    dependency: transitive
+    description:
+      path: "../packages/truly_text_reader"
       relative: true
     source: path
     version: "0.1.0"
@@ -1576,6 +1620,14 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "1.5.5"
+  zxing2:
+    dependency: transitive
+    description:
+      name: zxing2
+      sha256: "2677c49a3b9ca9457cb1d294fd4bd5041cac6aab8cdb07b216ba4e98945c684f"
+      url: "https://pub.dev"
+    source: hosted
+    version: "0.2.4"
 sdks:
   dart: ">=3.13.0 <4.0.0"
   flutter: ">=3.47.0"

@@ -1,4 +1,4 @@
-package com.trulysuite.camera
+package com.trulysuite.cameralegacy
 
 import io.flutter.embedding.android.FlutterActivity
 

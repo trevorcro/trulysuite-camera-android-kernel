@@ -9,7 +9,7 @@ plugins {
 // to use too, so a feature or a fix is made once. Its own id: the ~37 KB
 // shortcut that opens All In One's Camera is org.unifiedhub.android.camera.
 android {
-    namespace = "com.trulysuite.camera"
+    namespace = "com.trulysuite.cameralegacy"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -19,7 +19,9 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.trulysuite.camera"
+        // com.trulysuite.camera until 2026-12-30 (Camera by Truly has it now,
+        // the user).
+        applicationId = "com.trulysuite.cameralegacy"
         // Only the ABIs asked for (--target-platform), as All In One.
         val abiOf = mapOf(
             "android-arm" to "armeabi-v7a",
